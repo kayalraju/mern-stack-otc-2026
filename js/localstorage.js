@@ -18,5 +18,11 @@ localStorage.setItem("user",JSON.stringify(user))
 const user1=JSON.parse(localStorage.getItem("user"))
 console.log(user1)
 
+document.write(user1.name)
+
+
+document.getElementById("demo").innerHTML=user1.name
+
 // localStorage.removeItem("token")
 // localStorage.removeItem("user")
+ 
