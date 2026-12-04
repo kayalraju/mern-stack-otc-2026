@@ -1,0 +1,33 @@
+1. What is Node.js?
+Node.js is an open-source, cross-platform JavaScript runtime environment that allows us to execute JavaScript outside the browser.
+
+Normally, JavaScript runs inside a browser using the JavaScript Engine (V8)
+
+
+What is a Thread?
+A thread is the smallest unit of execution within a process that can independently execute instructions.
+
+Think of a restaurant.
+- Restaurant = Process
+- Chef = Thread
+- Cooking orders = Tasks
+If a restaurant has one chef, that chef handles the cooking tasks.
+
+If a restaurant has multiple chefs, different tasks can be handled simultaneously.
+
+Similarly, in computer programming, threads execute program instructions.
+
+
+What is Single-Threaded Node.js?
+Node.js executes JavaScript code using one main JavaScript thread per Node.js isolate.
+
+This means:
+- One main JavaScript execution thread handles your normal application code.
+- It executes one JavaScript task at a time.
+- It uses asynchronous I/O to avoid waiting unnecessarily.
+- It can handle many concurrent connections without creating one JavaScript thread per request.
+
+What is the Event Loop?
+The Event Loop is the mechanism that allows Node.js to handle asynchronous operations and execute their callbacks when they are ready.
+
+It coordinates JavaScript execution with asynchronous operations.
