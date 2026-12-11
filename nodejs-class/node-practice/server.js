@@ -1,17 +1,17 @@
 require("dotenv").config()
 const express=require('express')
+const ejs=require('ejs')
 
 const app=express()
 
 
 
-app.get('/',(req,res)=>{
-    res.send('<h1>home page</h1>')
-})
+ app.set('view engine','ejs')
+ app.set('views','views')
 
-app.get('/about',(req,res)=>{
-    res.send('about page')
-})
+const studentRoute=require('./src/router/student.route')
+app.use(studentRoute)
+
 
 const Port=process.env.PORT
 
