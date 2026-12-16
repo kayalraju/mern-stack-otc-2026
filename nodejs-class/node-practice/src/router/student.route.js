@@ -6,8 +6,11 @@ const Router=express.Router()
 
 
 
-Router.get('/',studentController.getStudent);
-Router.get('/about',studentController.getabout);
+
+Router.post('/create/student',studentController.createStudent)
+Router.get('/students',studentController.getStudent)
+
+
 
 
 

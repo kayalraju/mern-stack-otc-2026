@@ -1,35 +1,72 @@
+const Student = require('../../src/models/student.model')
 
 
 
+class StudentController {
 
-class StudentController{
+   async createStudent(req, res) {
+      try {
+         // console.log(req.body)
+         const { name, email, phone, city } = req.body
+         if (!name || !email || !phone || !city) {
+            return res.status(404).json({
+               status: false,
+               message: "All filed is required"
 
-    getStudent(req,res){
-       res.render('home',{
-        title:"home page",
-        name:"my name is raju"
-       })
-
-    }
-
-    getabout(req,res){
-       res.render('about',{
-        title:"about page",
-        post:{
-         title:"dfhshufk",
-         desc:"jdgkfgdskfs"
-        },
-
-        user:[
-         {
-
+            })
          }
-        ]
-       })
-    }
+         const studentdata = new Student({
+            name,
+            email,
+            phone,
+            city
+         })
 
+         const data = await studentdata.save()
+
+         if (data) {
+            return res.status(201).json({
+               status: true,
+               message: "Student create successfully",
+               data: data
+            })
+         }
+
+      } catch (error) {
+         return res.status(500).json({
+            status: true,
+            message: error.message,
+
+         })
+
+      }
+
+   }
+   async getStudent(req, res) {
+      try {
+   
+         const getData = await Student.find()
+         if (getData) {
+            return res.status(200).json({
+               status: true,
+               message: "Student get successfully",
+               total:getData.length,
+               data: getData
+            })
+         }
+
+      } catch (error) {
+         return res.status(500).json({
+            status: true,
+            message: error.message,
+
+         })
+
+      }
+
+   }
 }
 
 
 
-module.exports=new StudentController()
+module.exports = new StudentController()
