@@ -18,6 +18,7 @@ app.set('views', 'views')
 
 //define bodyparser
 app.use(express.json())
+app.use(express.urlencoded({ extended: true }));
 
 //static folder
 app.use(express.static('public'))
@@ -25,6 +26,8 @@ app.use(express.static(path.join(__dirname, 'public')))
 
 //define route
 const studentRoute = require('./src/router/student.route')
+const studentejsRoute=require('./src/router/student/studentEjs.route')
+app.use(studentejsRoute)
 app.use('/api',studentRoute)
 
 
